@@ -25,6 +25,7 @@
   import { onMount } from 'svelte';
   import type { ClassValue } from 'svelte/elements';
   import { fade } from 'svelte/transition';
+  import DescriptionOverlay from './DescriptionOverlay.svelte';
   import ImageThumbnail from './ImageThumbnail.svelte';
   import VideoThumbnail from './VideoThumbnail.svelte';
 
@@ -317,6 +318,12 @@
             ]}
           ></div>
         {/if}
+
+        <DescriptionOverlay
+          assetId={asset.id}
+          clearBottomIcons={!authManager.isSharedLink &&
+            (asset.isFavorite || (showArchiveIcon && asset.visibility === AssetVisibility.Archive))}
+        />
 
         <!-- Favorite asset star -->
         {#if !authManager.isSharedLink && asset.isFavorite}
