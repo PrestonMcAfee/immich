@@ -3,6 +3,11 @@
   import SettingsLanguageSelector from '#lib/components/shared-components/settings/SettingsLanguageSelector.svelte';
   import { fallbackLocale, locales } from '#lib/constants.ts';
   import {
+    DESCRIPTION_OVERLAY_MAX_LENGTH,
+    DESCRIPTION_OVERLAY_MIN_LENGTH,
+    descriptionOverlayManager,
+  } from '#lib/managers/description-overlay-manager.svelte.ts';
+  import {
     alwaysLoadOriginalFile,
     alwaysLoadOriginalVideo,
     autoPlayVideo,
@@ -12,7 +17,7 @@
     showDeleteModal,
   } from '#lib/stores/preferences.store.ts';
   import { createDateFormatter, findLocale } from '#lib/utils.ts';
-  import { Field, Switch, Text, Theme, ThemePreference, themeManager } from '@immich/ui';
+  import { Field, NumberInput, Switch, Text, Theme, ThemePreference, themeManager } from '@immich/ui';
   import { onMount } from 'svelte';
   import { t } from 'svelte-i18n';
   import { fade } from 'svelte/transition';
@@ -111,6 +116,37 @@
       <Field label={$t('play_original_video')} description={$t('play_original_video_setting_description')}>
         <Switch bind:checked={$alwaysLoadOriginalVideo} />
       </Field>
+
+      <Field
+        label="Show descriptions on thumbnails"
+        description="Overlay the beginning of each photo's description on its thumbnail in the timeline and other photo grids"
+      >
+        <Switch
+          checked={descriptionOverlayManager.enabled}
+          onCheckedChange={(checked) => (descriptionOverlayManager.enabled = checked)}
+        />
+      </Field>
+
+      {#if descriptionOverlayManager.enabled}
+        <Field
+          label="Description length on thumbnails"
+          description="Maximum number of characters to show, from {DESCRIPTION_OVERLAY_MIN_LENGTH} to {DESCRIPTION_OVERLAY_MAX_LENGTH}"
+        >
+          <NumberInput
+            bind:value={
+              () => descriptionOverlayManager.maxLength,
+              (value) => {
+                if (value !== undefined) {
+                  descriptionOverlayManager.maxLength = value;
+                }
+              }
+            }
+            min={DESCRIPTION_OVERLAY_MIN_LENGTH}
+            max={DESCRIPTION_OVERLAY_MAX_LENGTH}
+            step={1}
+          />
+        </Field>
+      {/if}
 
       <Field label={$t('permanent_deletion_warning')} description={$t('permanent_deletion_warning_setting_description')}
         ><Switch bind:checked={$showDeleteModal} />
