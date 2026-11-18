@@ -56,11 +56,14 @@
   <div
     data-testid="description-overlay"
     class={[
-      'pointer-events-none absolute inset-x-0 bottom-0 z-1 bg-linear-to-t from-black/55 to-transparent px-2 pt-6',
+      'pointer-events-none absolute inset-x-0 bottom-0 z-1 max-h-full overflow-hidden bg-linear-to-t from-black/55 to-transparent px-2 pt-6',
       clearBottomIcons ? 'pb-10' : 'pb-1.5',
     ]}
   >
-    <p class="line-clamp-3 text-xs leading-snug font-medium wrap-break-word text-white/80">
+    <p
+      class="line-clamp-(--description-lines) text-xs leading-snug font-medium wrap-break-word text-white/80"
+      style:--description-lines={descriptionOverlayManager.maxLines}
+    >
       {text}
     </p>
   </div>
