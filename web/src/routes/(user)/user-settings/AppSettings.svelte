@@ -3,8 +3,8 @@
   import SettingsLanguageSelector from '#lib/components/shared-components/settings/SettingsLanguageSelector.svelte';
   import { fallbackLocale, locales } from '#lib/constants.ts';
   import {
-    DESCRIPTION_OVERLAY_MAX_LENGTH,
-    DESCRIPTION_OVERLAY_MIN_LENGTH,
+    DESCRIPTION_OVERLAY_LENGTH_RANGE,
+    DESCRIPTION_OVERLAY_LINES_RANGE,
     descriptionOverlayManager,
   } from '#lib/managers/description-overlay-manager.svelte.ts';
   import {
@@ -129,8 +129,27 @@
 
       {#if descriptionOverlayManager.enabled}
         <Field
-          label="Description length on thumbnails"
-          description="Maximum number of characters to show, from {DESCRIPTION_OVERLAY_MIN_LENGTH} to {DESCRIPTION_OVERLAY_MAX_LENGTH}"
+          label="Maximum lines on thumbnails"
+          description="Show at most this many lines of the description, from {DESCRIPTION_OVERLAY_LINES_RANGE.min} to {DESCRIPTION_OVERLAY_LINES_RANGE.max}"
+        >
+          <NumberInput
+            bind:value={
+              () => descriptionOverlayManager.maxLines,
+              (value) => {
+                if (value !== undefined) {
+                  descriptionOverlayManager.maxLines = value;
+                }
+              }
+            }
+            min={DESCRIPTION_OVERLAY_LINES_RANGE.min}
+            max={DESCRIPTION_OVERLAY_LINES_RANGE.max}
+            step={1}
+          />
+        </Field>
+
+        <Field
+          label="Maximum characters on thumbnails"
+          description="Show at most this many characters of the description, from {DESCRIPTION_OVERLAY_LENGTH_RANGE.min} to {DESCRIPTION_OVERLAY_LENGTH_RANGE.max}. Whichever limit is reached first applies."
         >
           <NumberInput
             bind:value={
@@ -141,8 +160,8 @@
                 }
               }
             }
-            min={DESCRIPTION_OVERLAY_MIN_LENGTH}
-            max={DESCRIPTION_OVERLAY_MAX_LENGTH}
+            min={DESCRIPTION_OVERLAY_LENGTH_RANGE.min}
+            max={DESCRIPTION_OVERLAY_LENGTH_RANGE.max}
             step={1}
           />
         </Field>
